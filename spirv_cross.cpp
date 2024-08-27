@@ -5165,12 +5165,15 @@ std::string Compiler::get_remapped_declared_block_name(uint32_t id, bool fallbac
 
 bool Compiler::reflection_ssbo_instance_name_is_significant() const
 {
-	if (!ir.sources.empty() && ir.sources[0].known)
+	for(auto& source : ir.sources)
 	{
-		// UAVs from HLSL source tend to be declared in a way where the type is reused
-		// but the instance name is significant, and that's the name we should report.
-		// For GLSL, SSBOs each have their own block type as that's how GLSL is written.
-		return ir.sources[0].hlsl;
+		if (source.known)
+		{
+			// UAVs from HLSL source tend to be declared in a way where the type is reused
+			// but the instance name is significant, and that's the name we should report.
+			// For GLSL, SSBOs each have their own block type as that's how GLSL is written.
+			return source.hlsl;
+		}
 	}
 
 	unordered_set<uint32_t> ssbo_type_ids;

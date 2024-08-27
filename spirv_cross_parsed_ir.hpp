@@ -124,6 +124,8 @@ public:
 		bool es = false;
 		bool known = false;
 		bool hlsl = false;
+		uint32_t fileID = 0; // string
+		uint32_t sourceID = 0; // string
 
 		ID file_id = 0; // string
 		ID define_id = 0; // only non-zero for DebugSource
@@ -144,6 +146,27 @@ public:
 	};
 
 	std::vector<Source> sources;
+
+	// See spec "2.4. Logical Layout of a Module"
+	// Offsets to the beginning of the respective sections.
+	union {
+		struct Named {
+			uint32_t caps;
+			uint32_t exts;
+			uint32_t extInstImport;
+			uint32_t memModel;
+			uint32_t entryPoints;
+			uint32_t execMode;
+			uint32_t debug;
+			uint32_t annotations;
+			uint32_t types;
+			uint32_t funcs;
+		} named;
+
+		uint32_t unnamed[10];
+
+		static_assert(sizeof(unnamed) == sizeof(Named));
+	} section_offsets {};
 
 	AddressingModel addressing_model = AddressingModelMax;
 	MemoryModel memory_model = MemoryModelMax;

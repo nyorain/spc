@@ -84,6 +84,7 @@ ParsedIR &ParsedIR::operator=(ParsedIR &&other) SPIRV_CROSS_NOEXCEPT
 		library_exports = std::move(other.library_exports);
 		library_exported_functions = std::move(other.library_exported_functions);
 		sources = std::move(other.sources);
+		section_offsets = other.section_offsets;
 		loop_iteration_depth_hard = other.loop_iteration_depth_hard;
 		loop_iteration_depth_soft = other.loop_iteration_depth_soft;
 
@@ -119,6 +120,7 @@ ParsedIR &ParsedIR::operator=(const ParsedIR &other)
 		library_exports = other.library_exports;
 		library_exported_functions = other.library_exported_functions;
 		sources = other.sources;
+		section_offsets = other.section_offsets;
 		loop_iteration_depth_hard = other.loop_iteration_depth_hard;
 		loop_iteration_depth_soft = other.loop_iteration_depth_soft;
 		addressing_model = other.addressing_model;

@@ -770,6 +770,9 @@ struct SPIREntryPoint
 	uint32_t output_primitives = 0;
 	spv::ExecutionModel model = spv::ExecutionModelMax;
 	bool geometry_passthrough = false;
+
+	uint32_t offset = 0; // in words in spirv
+	uint32_t interface_offset = 0; // in words in spirv
 };
 
 struct SPIRExpression : IVariant
@@ -1198,6 +1201,7 @@ struct SPIRVariable : IVariant
 
 	// Temporaries which can remain forwarded as long as this variable is not modified.
 	SmallVector<ID> dependees;
+	SmallVector<ID> debugLocalVariables;
 
 	// ShaderDebugInfo local variables attached to this variable via DebugDeclare
 	SmallVector<ID> debug_local_variables;

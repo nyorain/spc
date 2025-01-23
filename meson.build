@@ -39,5 +39,5 @@ spc_dep = declare_dependency(
 	link_with: [libspc],
 	dependencies: deps)
 
-sample = executable('sample', 'sample.cpp',
-	dependencies: [spc_dep])
+# sample = executable('sample', 'sample.cpp',
+	# dependencies: [spc_dep])
